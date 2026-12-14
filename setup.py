@@ -228,11 +228,8 @@ else:
 IS_WINDOWS = sys.platform == "win32"
 
 if not _building_sdist:
-    # C++ compiler flags
-    if IS_WINDOWS:
-        cxx_flags = ["/O2", "/std:c++17"]
-    else:
-        cxx_flags = ["-O3", "-std=c++17"]
+    # Let PyTorch's BuildExtension select the required standard for C++ and NVCC.
+    cxx_flags = ["/O2"] if IS_WINDOWS else ["-O3"]
 
 
 def get_cuda_arch_flags():
@@ -402,7 +399,6 @@ if not _building_sdist:
         "-O3",
         "--maxrregcount=32",
         "--use_fast_math",
-        "-std=c++17",
     ]
 
     # Add architecture flags
